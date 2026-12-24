@@ -1,22 +1,24 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 
-class BillingApp extends StatelessWidget {
-  const BillingApp({super.key});
+class SmartServApp extends StatelessWidget {
+  const SmartServApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: 'SmartServ POS',
+      debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.light,
       routerConfig: appRouter,
     );
   }
 }
 
-/// Kept as a compatibility name for the starter widget test and existing callers.
-class MyApp extends BillingApp {
-  const MyApp({super.key});
-}
+/// Compatibility aliases for existing starter callers.
+typedef BillingApp = SmartServApp;
+typedef MyApp = SmartServApp;
